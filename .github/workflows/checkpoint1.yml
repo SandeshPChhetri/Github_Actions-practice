@@ -1,0 +1,88 @@
+name: checkpoint1 of learning
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+jobs:
+  starting:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/hello-world-javascript-action@main
+        with:
+          who-to-greet: "welcome! starting the workflow"
+  customer_arrival:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: enters cafe
+        run: print("customer enters the cafe!")
+        shell: python
+      - name: waiter welcomes
+        uses: actions/hello-world-javascript-action@main
+        with:
+          who-to-greet: "Sandesh"
+      - name: takes the seat
+        run: print("customer takes the seat")
+        shell: python
+  customer_orders:
+    runs-on: ubuntu-22.04
+    needs: 
+      - customer_arrival
+    steps:
+      - name: customer_orders
+        run: print("customer orders to the waiter")
+        shell: python
+  cooking_starts:
+    runs-on: ubuntu-22.04
+    needs:
+      - customer_orders
+    steps:
+      - name: waiter inform
+        run: print("waiter informs the order req to the chef!")
+        shell: python
+      - name: cooking
+        run: print("the cooking starts)
+        shell: python
+  starter_serve:
+    runs-on: ubuntu-22.04
+    needs:
+      - customer_arrival
+    steps:
+      - name: starter serving
+        run: print("waiter serves the starter")
+        shell: python
+  main_course:
+    runs-on: ubuntu-22.04
+    needs:
+      - cooking_starts
+      - customer_orders
+    steps:
+      - name: serving main course
+        run: print("main course is served to the customer")
+        shell: python
+      - name: eating
+        run: print("customer eats")
+        shell: python
+  payment:
+    runs-on: ubuntu-22.04
+    needs:
+      - main_course
+    steps:
+      - name: paying
+        run: echo "paying to the casier"
+  thanks:
+    runs-on: ubuntu-22.04
+    needs:
+      - main_course
+    steps:
+      - name: thanking
+        run: echo "thanking for the food"
+  leaves:
+    runs-on: ubuntu-22.04
+    needs: 
+      - payment
+    steps:
+      - name: customer leaving
+        run: echo "customer leaves"
+  
