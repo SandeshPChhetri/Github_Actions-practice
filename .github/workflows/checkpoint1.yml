@@ -42,7 +42,7 @@ jobs:
         run: print("waiter informs the order req to the chef!")
         shell: python
       - name: cooking
-        run: print("the cooking starts)
+        run: print("the cooking starts")
         shell: python
   starter_serve:
     runs-on: ubuntu-22.04
