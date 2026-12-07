@@ -1,0 +1,40 @@
+name: dependent jobs
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch: 
+
+jobs:
+  job1:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: p1 taking bus to kathmandu
+        run: print("P1 is taking bus to ktm!")
+        shell: python
+  job2:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: p2 taking bus to kathmandu
+        run: print("P2 is taking bus to ktm!")
+        shell: python
+  job3:
+    runs-on: ubuntu-22.04
+    needs: 
+      - job1
+      - job2
+    steps:
+      - name: p1, p2 meets
+        run: print("P1 and P2 meets at kathmandu!")
+        shell: python
+  job4:
+    runs-on: ubuntu-22.04
+    needs: 
+    - job3
+    steps:
+      - name: p1, p2 eats
+        run: print("p1 and p2 eats at a cafe!")
+        shell: python
+  
