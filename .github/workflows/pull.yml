@@ -1,0 +1,15 @@
+name: pull request workflow
+on:
+  pull_request:
+    types: 
+      - opened
+      - synchronize
+      - reopened
+    paths: 
+      - "*.txt"
+jobs:
+  log:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: logging
+        run: echo "changes made to the txt files in the root"
