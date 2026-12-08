@@ -1,0 +1,39 @@
+name: practice workflow
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: welcome
+        uses: actions/hello-world-javascript-action@main
+        with:
+          who-to-greet: "sandesh"
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: log
+        run: echo "testing testing"
+  deploy:
+    runs-on: ubuntu-22.04
+    needs: build
+    steps:
+      - name: log
+        run: print("deploying deploying")
+        shell: python
+  finish:
+    runs-on: ubuntu-22.04
+    needs: 
+      - deploy
+      - test
+    steps:
+      - name: log1
+        run: echo "finishing 1"
+      - name: log2
+        run: echo "finished"
+    
