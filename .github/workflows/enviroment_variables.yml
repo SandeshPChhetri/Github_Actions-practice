@@ -23,15 +23,15 @@ jobs:
         run: |
           echo "WORKFLOW_VAR  ${WORKFLOW_VAR}"
           echo "JOB_VAR  ${JOB_VAR}"
-          echo " STEP_VAR ${STEP_VAR}:- <UNSET_OR_EMPTY>"
+          echo " STEP_VAR ${STEP_VAR:-<UNSET_OR_EMPTY>}"
   job2:
     runs-on: ubuntu-22.04
     steps:
       - name: log1_on_job2
         run: |
           echo "WORKFLOW_VAR  ${WORKFLOW_VAR}"
-          echo "JOB_VAR  ${JOB_VAR}:- <UNSET_OR_EMPTY>"
-          echo " STEP_VAR ${STEP_VAR}:- <UNSET_OR_EMPTY>"
+          echo "JOB_VAR  ${JOB_VAR:- <UNSET_OR_EMPTY>}"
+          echo " STEP_VAR ${STEP_VAR:- <UNSET_OR_EMPTY>}"
     
     
           
