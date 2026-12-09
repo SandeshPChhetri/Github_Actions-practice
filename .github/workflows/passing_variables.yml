@@ -1,0 +1,28 @@
+name: passing_var_bwtn_steps_and_jobs_workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  job1:
+    name: job1
+    runs-on: ubuntu-22.04
+    # outputs:
+      # J1S1_VAR: ${{steps.j1s1.outputs.J1S1_VAR}}
+    steps:
+      - name: j1step1
+        id: j1s1
+        run: |
+          echo "J1S1_VAR=FROMJ1S1" >> "$GITHUB_ENV"
+          echo "J1S1_VAR=FROMJ1S1" >> "$GITHUB_OUTPUT"
+      - name: j1step2
+        run: |
+          echo "accessing from j1s2 the j1s1 defined var inputed to github_env- $J1S1_VAR"
+          echo "accessing from j1s2 the j1s1 defined var inputed to github_output- ${{steps.j1s1.outputs.J1S1_VAR}}"
+      - name: j1step3
+        run: |
+          echo "accessing from j1s3 the j1s1 defined var inputed to github_env- $J1S1_VAR"
+          echo "accessing from j1s3 the j1s1 defined var inputed to github_output- ${{steps.j1s1.outputs.J1S1_VAR}}"
+
+  
+
