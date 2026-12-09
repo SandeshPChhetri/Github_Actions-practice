@@ -1,4 +1,4 @@
-name: passing_var_bwtn_steps_and_jobs_workflow
+name: passing_var_bwtn_steps_workflow
 
 on:
   workflow_dispatch:
