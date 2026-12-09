@@ -1,0 +1,23 @@
+name: passing_variables_betwn_jobs_workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  job1:
+    name: job1
+    runs-on: ubuntu-22.04
+    outputs:
+      j1s1_var: ${{steps.j1s1.outputs.j1s1_var}}
+    steps:
+      - name: j1step1
+        id: j1s1
+        run: echo "j1s1_var=FROMJ1S1" >> "$GITHUB_OUTPUT"
+  job2:
+    name: job2
+    runs-on: ubuntu-22.04
+    needs: job1
+    steps:
+      - name: j2step1
+        run: echo "the info passed from job1 is- ${{needs.job1.outputs.j1s1_var}}"
+  
