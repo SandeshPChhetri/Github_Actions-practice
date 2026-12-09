@@ -1,0 +1,28 @@
+name: workflow_inputs
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: choose environment
+        type: choice
+        required: true
+        options:
+          - development
+          - test
+          - deployment
+      user:
+        description: provide username
+        type: string
+        required: true
+
+jobs:
+  job1:
+    name: job1
+    runs-on: ubuntu-22.04
+    steps:
+      - name: j1step1
+        run: |
+          echo "enironment selected- ${{inputs.environment}}"
+          echo "hello ${{inputs.user}}"
+        
