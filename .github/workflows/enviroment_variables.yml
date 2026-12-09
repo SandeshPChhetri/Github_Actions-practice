@@ -1,0 +1,38 @@
+name: environment variables
+
+on: 
+  workflow_dispatch: 
+
+env:
+  WORKFLOW_VAR: I_AM_WORKFLOW_SCOPED
+
+jobs:
+  job1:
+    runs-on: ubuntu-22.04
+    env:
+      JOB_VAR: I_AM_JOB_SCOPED
+    steps:
+      - name: log1
+        env:
+          STEP_VAR: I_AM_STEP_SCOPED
+        run: |
+          echo "WORKFLOW_VAR  ${WORKFLOW_VAR}"
+          echo "JOB_VAR  ${JOB_VAR}"
+          echo " STEP_VAR ${STEP_VAR}"
+      - name: log2
+        run: |
+          echo "WORKFLOW_VAR  ${WORKFLOW_VAR}"
+          echo "JOB_VAR  ${JOB_VAR}"
+          echo " STEP_VAR ${STEP_VAR}:- <UNSET_OR_EMPTY>"
+  job2:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: log1_on_job2
+        run: |
+          echo "WORKFLOW_VAR  ${WORKFLOW_VAR}"
+          echo "JOB_VAR  ${JOB_VAR}:- <UNSET_OR_EMPTY>"
+          echo " STEP_VAR ${STEP_VAR}:- <UNSET_OR_EMPTY>"
+    
+    
+          
+  
